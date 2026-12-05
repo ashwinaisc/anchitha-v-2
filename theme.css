@@ -153,6 +153,8 @@ footer{flex-direction:column;align-items:center;gap:9px;text-align:center;backgr
  main::after{inset:12px}
  .hero{min-height:min(760px,90svh)!important}
  #invitation-content>.section{--section-gutter:24px;padding:calc(47.5% + 8px) var(--section-gutter) 28px;background-size:80% auto}
+ /* Reserve the full height of the 90%-wide footer artwork plus clearance. */
+ #invitation-content>.closing{padding-bottom:calc(26.7% + 20px)}
  .hero-backdrop:has(+ #invitation-content:not([hidden])) .hero{min-height:0!important}
  .hero .hero-content{background:radial-gradient(ellipse,#fff9fcf5 0 50%,#fff9fcaa 75%,transparent 100%)}
  .hero h1{font-size:clamp(46px,13vw,78px);line-height:.9}
@@ -164,6 +166,14 @@ footer{flex-direction:column;align-items:center;gap:9px;text-align:center;backgr
  .countdown{gap:4px}.countdown>div{padding:6px 3px;min-width:0}
  .countdown span{font-size:clamp(7px,2vw,9px);letter-spacing:.5px}
  .countdown strong{font-size:clamp(29px,9vw,42px)}.countdown b{font-size:17px}
+ .closing-monogram{
+  width:clamp(90px,26vw,112px);
+  height:auto;
+  aspect-ratio:1;
+  margin:24px auto 0;
+  padding:0;
+  background:none;
+ }
  .contact-numbers{overflow-wrap:anywhere}
  .closed-card-art,.hero-art{background-size:100% 100%,105% auto,105% auto}
  /* Replace the legacy mobile artwork and keep the names clear of the seal. */
