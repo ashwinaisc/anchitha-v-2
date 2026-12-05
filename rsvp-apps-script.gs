@@ -1,7 +1,8 @@
 function doPost(event) {
   try {
-    const { name, phone, count } = JSON.parse(event.postData.contents);
+    const { name, phone, count, version } = JSON.parse(event.postData.contents);
     const guestCount = Number(count);
+    const invitationVersion = rsvpInvitationLabel(version);
     if (typeof name !== 'string' || !name.trim() || name.length > 160 ||
         typeof phone !== 'string' || !/^\+\d{7,15}$/.test(phone) ||
         !Number.isInteger(guestCount) || guestCount < 1 || guestCount > 20) {
@@ -13,7 +14,7 @@ function doPost(event) {
     lock.waitLock(10000);
     try {
       if (sheet.getRange('E1').getValue() !== 'Invitation Version') formatRsvpSheet();
-      sheet.appendRow([new Date(), "'" + name.trim(), "'" + phone, guestCount, 'Anchitha and Sibin']);
+      sheet.appendRow([new Date(), "'" + name.trim(), "'" + phone, guestCount, invitationVersion]);
       SpreadsheetApp.flush();
     } finally {
       lock.releaseLock();
@@ -22,6 +23,12 @@ function doPost(event) {
   } catch {
     return rsvpResponse(false);
   }
+}
+
+function rsvpInvitationLabel(version) {
+  if (version === "1") return "Anchitha's invitation";
+  if (version === "2") return "Sibin's invitation";
+  return 'Anchitha and Sibin';
 }
 
 function rsvpSheet() {

@@ -129,7 +129,7 @@ rsvpForm.addEventListener('submit', async event => {
     const response = await fetch(rsvpEndpoint, {
       method: 'POST',
       headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify({name, phone, count}),
+      body: JSON.stringify({name, phone, count, version: '2'}),
     });
     if (!response.ok || (await response.json()).saved !== true) {
       throw new Error('RSVP was not saved');
